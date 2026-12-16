@@ -1,0 +1,11 @@
+# KiCad temporary and lock files
+~*.lck
+*.lck
+*.bak
+*-backups/
+.history/
+fp-info-cache
+
+# OS files
+.DS_Store
+Thumbs.db

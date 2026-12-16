@@ -1,0 +1,9 @@
+Item,Designator,MPN / Part #,Store,Direct Product URL,Qty,Unit Price (USD),Subtotal (USD),Shipping (USD),Total (USD),Notes
+"NXP NT3H2111 NTAG I2C Plus NFC IC (TSSOP-8, 3x3mm, 0.65mm pitch)",U1,NT3H2111W0FTTJ (C2654884),LCSC,https://www.lcsc.com/product-detail/C2654884.html,1,2.1819,2.18,0.00,2.18,"Live verified LCSC price; MOQ 1; clubbed with LCSC order below"
+"100nF 50V X7R MLCC Capacitor (0805)",C1,CC0805KRX7R9BB104 (C49678),LCSC,https://www.lcsc.com/product-detail/C49678.html,20,0.0139,0.28,0.00,0.28,"Live verified LCSC price; MOQ 20 (1 used on board for VOUT decoupling)"
+"220 Ohm 5% 1/8W Chip Resistor (0805)",R1 R2,RC0805JR-07220RL (C114742),LCSC,https://www.lcsc.com/product-detail/C114742.html,100,0.0048,0.48,0.00,0.48,"Live verified LCSC price; MOQ 100 (2 used on board for LED current limiting)"
+"Red SMD LED 615-630nm 1.8-2.2V Vf (0805)",D1 D2,XL-2012SURC (C965812),LCSC,https://www.lcsc.com/product-detail/C965812.html,100,0.0071,0.71,8.00,8.71,"Live verified LCSC price; MOQ 100 (2 used on board); update exact LCSC shipping at checkout"
+"Custom 2-Layer Circular PCB (44mm dia, Matte Black, 5 pcs)",PCB,44x44mm 2-Layer FR4 1.6mm,JLCPCB,https://cart.jlcpcb.com/quote,5,0.80,4.00,24.82,28.82,"Live verified JLCPCB quote (Detected 2-layer 44x44mm, Black); UPS Express Saver (DDP)"
+"Optional Tuning Capacitor (0805)",C2,DNP,N/A,N/A,0,0.00,0.00,0.00,0.00,"Do Not Populate unless fine-tuning 13.56 MHz resonance"
+"36mm 6-Turn Circular NFC Spiral Antenna (~2.55 uH)",L1,Printed PCB Copper,N/A,N/A,1,0.00,0.00,0.00,0.00,"Integrated directly into F.Cu of PCB"
+"TOTAL (Project Parts + PCB + Shipping)",,,,,,,"7.65","32.82","40.47","Live exchange rate reference: 1 USD = 92.13 INR (approx. Rs. 3,728 INR); update LCSC shipping at checkout"
