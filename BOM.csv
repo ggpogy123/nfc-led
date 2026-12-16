@@ -1,7 +1,7 @@
 Store,Item,Quantity,Unit Price (USD),Subtotal (USD),Shipping (USD),Total (USD),Link
-LCSC,NXP NT3H2111W0FTTJ NFC IC (TSSOP-8),1,2.18,2.18,0.00,2.18,https://www.lcsc.com/product-detail/C2654884.html
-LCSC,100nF 50V X7R Capacitor 0805 (C49678),20,0.0139,0.28,0.00,0.28,https://www.lcsc.com/product-detail/C49678.html
-LCSC,220 Ohm 5% Resistor 0805 (C114742),100,0.0048,0.48,0.00,0.48,https://www.lcsc.com/product-detail/C114742.html
-LCSC,Red SMD LED 0805 (C965812),100,0.0071,0.71,8.76,9.47,https://www.lcsc.com/product-detail/C965812.html
+LCSC,NXP NT3H2111W0FTTJ NFC IC (TSSOP-8),1,2.18,2.18,8.76,10.94,https://www.lcsc.com/product-detail/C2654884.html
+ElectronicsComp,100nF 50V 0805 SMD Capacitor (Pack of 10 incl. GST),1,0.26,0.26,0.00,0.26,https://www.electronicscomp.com/100nf-50v-smd-capacitor-0805-package
+ElectronicsComp,220 Ohm 0805 SMD Resistor (Pack of 20 incl. GST),1,0.20,0.20,0.00,0.20,https://www.electronicscomp.com/220-ohm-resistor-0805-smd-package
+ElectronicsComp,Red 0805 SMD LED (Pack of 10 incl. GST),1,0.18,0.18,0.63,0.81,https://www.electronicscomp.com/red-led-0805-smd-package
 JLCPCB,Custom 2-Layer Circular PCB 44x44mm (5 pcs),1,4.00,4.00,9.11,13.11,https://cart.jlcpcb.com/quote
-Total including shipping,,,,7.65,17.87,25.52,
+Total including shipping,,,,6.82,18.50,25.32,
