@@ -1,14 +1,14 @@
-# Battery-Free NFC LED PCB Keychain
+# Battery Free NFC LED PCB Keychain
 
 ![](images/3d-render-front.jpg)
 
-A 44 mm circular, battery-free NFC keychain designed in KiCad 10. When tapped against any smartphone's NFC reader the PCB's integrated 36 mm spiral antenna uses wireless energy via an NXP NT3H2111 NFC tag IC to light up two red 0805 LEDs while also working as a programmable NFC tag (URL, contact card, Wi-Fi share, etc.).
+A 44 mm circular battery free NFC keychain designed in KiCad. When tapped against any smartphone's NFC reader the PCB's spiral antenna uses wireless energy via an NXP NT3H2111 NFC tag to light up two red LEDs while also working as a programmable NFC tag (URL, contact card, etc.).
 
 ## How It Works
-- **Wireless Power Harvesting:** A single-layer 36 mm circular PCB spiral antenna (6 turns, 0.25 mm trace width and spacing, ~2.55 µH) resonates at 13.56 MHz with the NT3H2111's 50 pF internal input capacitance.
-- **LED Drive Circuit:** The NT3H2111 rectifies the RF field onto its `VOUT` pin (~2.2–2.8 V), buffered by a 100 nF decoupling capacitor (`C1`), driving two red 0805 LEDs (`D1`, `D2`) through 220 Ω current-limiting resistors (`R1`, `R2`).
-- **RF-Friendly Layout:** No copper ground pour is placed inside or underneath the antenna coil so the 13.56 MHz magnetic field is not damped. `LA` crosses under the 6 spiral turns via a short bottom-layer (`B.Cu`) via bridge.
-- **Optional Tuning:** An unpopulated 0805 footprint (`C2`, DNP) sits in parallel across `LA` and `LB` in case fine-tuning the resonant frequency is ever needed.
+- **Wireless Power:** A single-layer 36 mm circular PCB spiral antenna (6 turns, 0.25 mm trace width and spacing, 2.55 µH) resonates at 13.56 MHz with the NT3H2111's 50 pF internal input capacitance.
+- **LED Drive Circuit:** The NT3H2111 rectifies the RF field onto its `VOUT` pin (2.2–2.8 V) by a 100 nF decoupling capacitor (`C1`), driving two red LEDs (`D1`, `D2`) through 220 Ω current-limiting resistors (`R1`, `R2`).
+- **RF Friendly Layout:** No copper ground pour is placed on the antenna coil so the 13.56 MHz magnetic field is not damped. `LA` crosses under the 6 turns using a via.
+- **Optional Tuning:** An empty 0805 footprint (`C2`, DNP) sits in parallel across `LA` and `LB` in case fine-tuning the resonant frequency is needed.
 
 ## Pictures
 
@@ -33,10 +33,10 @@ A 44 mm circular, battery-free NFC keychain designed in KiCad 10. When tapped ag
 - `hardware/nfc-parts.kicad_sym` - Custom NT3H2111 8-pin schematic symbol library
 - `hardware/pcb_coils/NFC_Coil_36mm.kicad_mod` - 36 mm 6-turn spiral antenna footprint
 - `hardware/gerbers/` & `hardware/gerbers.zip` - Fabrication Gerbers + Excellon drill file ready for JLCPCB
-- `images/` - 3D render, schematic, custom symbol, and PCB layout screenshots
-- `BOM.csv` - Bill of Materials with direct vendor URLs, shipping, and USD totals
+- `images/` - 3D render, schematic, custom symbol and PCB layout screenshots
+- `BOM.csv` - Bill of Materials with vendor URLs, shipping and USD totals
 
 ## Assembly & Usage
-1. Solder `U1` first (align Pin 1 dot with the silkscreen triangle marker), then `C1`, `R1`, `R2`, and `D1`/`D2` (cathode stripe toward `GND`). Leave `C2` unpopulated.
+1. Solder `U1` first (align Pin 1 dot with the silkscreen triangle marker), then `C1`, `R1`, `R2`, and `D1`/`D2` (cathode stripe toward `GND`). Leave `C2` empty.
 2. Hold the back (`TAP PHONE HERE`) against the NFC antenna area of any Android or iPhone, both red LEDs will light up instantly with no battery required.
 3. Use any NFC writer app (such as NFC Tools) to write a URL, contact card or custom record to the tag.
