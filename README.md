@@ -2,13 +2,21 @@
 
 ![](images/3d-render-front.jpg)
 
-A 44 mm circular battery free NFC keychain designed in KiCad. When tapped against any smartphone's NFC reader the PCB's spiral antenna uses wireless energy via an NXP NT3H2111 NFC tag to light up two red LEDs while also working as a programmable NFC tag (URL, contact card, etc.).
+This a 44mm circular keychain pcb that was made in KiCad. It has a NT3H2111 chip that uses the nfc signals from mobiles and other devices to light up two leds without using any sort of power supply like a battery.
 
 ## How It Works
-- **Wireless Power:** A single-layer 36 mm circular PCB spiral antenna (6 turns, 0.25 mm trace width and spacing, 2.55 µH) resonates at 13.56 MHz with the NT3H2111's 50 pF internal input capacitance.
-- **LED Drive Circuit:** The NT3H2111 rectifies the RF field onto its `VOUT` pin (2.2–2.8 V) by a 100 nF decoupling capacitor (`C1`), driving two red LEDs (`D1`, `D2`) through 220 Ω current-limiting resistors (`R1`, `R2`).
-- **RF Friendly Layout:** No copper ground pour is placed on the antenna coil so the 13.56 MHz magnetic field is not damped. `LA` crosses under the 6 turns using a via.
-- **Optional Tuning:** An empty 0805 footprint (`C2`, DNP) sits in parallel across `LA` and `LB` in case fine-tuning the resonant frequency is needed.
+This was my first experience with NFC related PCB's so i had to use AI to help me decipher the datasheets and which chip i'd have required. Basically the big copper loop in the board acts as an antenna. When a NFC supported phone is placed near the pcb, it picks up the signals and uses it to light the leds.
+
+The NT3H2111 chip converts the signals to a voltage of around ~2.4V and supplies it through its VOUT pin. For ensuring consistent voltage delivery i used a 100nF capacitor and two 220 ohm resistors so the leds dont burn out.
+
+The PCB also serves as an nfc tag so you can add any text or a link to the tag which would show up when tapped on a NFC supported device.
+
+## What I learnt
+- I learnt how to design a custom part in KiCad
+- Learnt to use the PCB coil creator plugin
+- Learnt that we never place a ground pour on these types of pcbs as they would then interfere with the spiral antenna.
+- Learnt how to add soldermasks to make the pcbs in different colours
+- Learnt to add a keychain hole in the pcb
 
 ## Pictures
 
@@ -22,21 +30,17 @@ A 44 mm circular battery free NFC keychain designed in KiCad. When tapped agains
 ![](images/pcb-layout.jpg)
 
 ## Specs
-- **Board Size:** 44 mm diameter circle (2-layer FR4, 1.6 mm, matte black soldermask, white silkscreen)
-- **Keychain Hole:** Top-center mounting hole with solid FR4 margin above the coil
-- **NFC IC:** NXP NT3H2111W0FTTJ (NTAG I²C plus 1K, TSSOP-8 / MSOP-8, 3×3 mm, 0.65 mm pitch)
-- **Antenna:** 36 mm outer diameter, 6 turns, 0.25 mm trace / 0.25 mm space (~2.55 µH)
-- **DRC Status:** 0 Errors, 0 Warnings, 0 Unconnected Items
+- Board Size: 44 mm diameter circle (2 layer)
+- Keychain Hole: 4.6 mm diameter
+- NFC IC: NXP NT3H2111W0FTTJ
+- Antenna: 36 mm diameter, 6 turns
 
 ## Repository Structure
-- `hardware/nfc.kicad_pro`, `hardware/nfc.kicad_sch`, `hardware/nfc.kicad_pcb` - KiCad 10 project, schematic, and PCB layout
-- `hardware/nfc-parts.kicad_sym` - Custom NT3H2111 8-pin schematic symbol library
-- `hardware/pcb_coils/NFC_Coil_36mm.kicad_mod` - 36 mm 6-turn spiral antenna footprint
-- `hardware/gerbers/` & `hardware/gerbers.zip` - Fabrication Gerbers + Excellon drill file ready for JLCPCB
-- `images/` - 3D render, schematic, custom symbol and PCB layout screenshots
-- `BOM.csv` - Bill of Materials with vendor URLs, shipping and USD totals
+- hardware/ - All kicad files and gerbers
+- images/ - screenshots of the 3d render, custom NT3H2111 symbol and final pcb
+- BOM.csv - Bill of Materials
 
 ## Assembly & Usage
-1. Solder `U1` first (align Pin 1 dot with the silkscreen triangle marker), then `C1`, `R1`, `R2`, and `D1`/`D2` (cathode stripe toward `GND`). Leave `C2` empty.
-2. Hold the back (`TAP PHONE HERE`) against the NFC antenna area of any Android or iPhone, both red LEDs will light up instantly with no battery required.
-3. Use any NFC writer app (such as NFC Tools) to write a URL, contact card or custom record to the tag.
+1. Solder all components starting from U1. Leave C2 empty.
+2. Hold the back of the pcb near any NFC supported Android or iPhone, both red LEDs will light up instantly.
+3. Use any NFC writer app to write any custom text/link to the tag.
